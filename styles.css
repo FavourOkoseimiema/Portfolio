@@ -25,3 +25,22 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 .portrait{width:190px;height:190px;object-fit:cover;border-radius:50%;border:3px solid var(--accent);display:block;margin-bottom:1.5rem}
 
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.5rem}.gallery figure{margin:0}.gallery img{width:100%;border-radius:14px;border:1px solid var(--border);display:block}.gallery figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+
+/* Mobile-first tightening: prevent sideways scroll on small phones */
+img{max-width:100%;height:auto}
+.portrait{max-width:min(190px,60vw);height:auto;aspect-ratio:1}
+@media (max-width:640px){
+  .nav{flex-wrap:wrap;gap:.5rem;padding:.85rem 5vw}
+  .nav nav{display:flex;flex-wrap:wrap;gap:.9rem}
+  .nav nav a{margin-left:0}
+  main{padding:0 5vw}
+  .hero{padding-top:3rem}
+  section{padding:2.5rem 0 .75rem}
+  .grid,.gallery{grid-template-columns:1fr}
+  .cta .btn{flex:1 1 auto;text-align:center}
+}
+@media (max-width:360px){
+  h1{font-size:2.1rem}
+  .lede{font-size:1.02rem}
+  .card{padding:1rem}
+}
