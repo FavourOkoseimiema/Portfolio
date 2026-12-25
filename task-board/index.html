@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Task Board — an interactive JavaScript task manager by Favour Ibitoroko Okoseimiema. Add, edit, complete and filter tasks; saved in your browser.">
+<title>Task Board — Favour Okoseimiema</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#board">Skip to task board</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <p class="brand">Task<span>Board</span></p>
+    <p class="header-note">Workora Task 4 · JavaScript</p>
+  </div>
+</header>
+
+<main class="wrap" id="board">
+  <section class="hero" aria-labelledby="page-title">
+    <h1 id="page-title">Get it done, one task at a time.</h1>
+    <p class="lede">Add tasks, edit them, tick them off and filter what's left. Everything is saved in your browser, so your board is still here when you come back.</p>
+    <p class="stats" id="stats" role="status" aria-live="polite"></p>
+  </section>
+
+  <form id="task-form" class="task-form" autocomplete="off">
+    <label for="task-input">New task</label>
+    <div class="form-row">
+      <input id="task-input" name="task" type="text" maxlength="140"
+             placeholder="e.g. Submit Workora Task 4" required>
+      <button type="submit" class="btn btn-primary">Add task</button>
+    </div>
+    <p class="form-error" id="form-error" role="alert" hidden></p>
+  </form>
+
+  <nav class="filters" aria-label="Filter tasks">
+    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+    <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done</button>
+    <button type="button" class="clear-btn" id="clear-done">Clear completed</button>
+  </nav>
+
+  <ul class="task-list" id="task-list"></ul>
+  <p class="empty" id="empty-state" hidden></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Built by Favour Ibitoroko Okoseimiema · HTML, CSS &amp; vanilla JavaScript · Tasks stored with localStorage</p>
+  </div>
+</footer>
+
+<template id="task-template">
+  <li class="task">
+    <label class="task-check">
+      <input type="checkbox" class="task-toggle">
+      <span class="sr-only">Mark task complete</span>
+    </label>
+    <span class="task-text"></span>
+    <span class="task-actions">
+      <button type="button" class="btn btn-small edit-btn">Edit</button>
+      <button type="button" class="btn btn-small btn-danger delete-btn">Delete</button>
+    </span>
+  </li>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
